@@ -1,7 +1,9 @@
 pub mod auth;
 pub mod dashboard;
 pub mod passwords;
+pub mod queue_test;
 pub mod settings;
 pub mod two_factor;
 pub mod verification;
+pub mod websocket_demo;
 pub mod welcome;

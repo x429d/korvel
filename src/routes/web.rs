@@ -2,7 +2,9 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated, RequireVerifiedEmail}
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{auth, dashboard, passwords, settings, two_factor, verification, welcome};
+use crate::http::handlers::{
+    auth, dashboard, passwords, settings, two_factor, verification, websocket_demo, welcome,
+};
 use crate::http::middleware::require_confirmed_password;
 
 pub fn routes(route: &mut Router) {
@@ -80,6 +82,9 @@ pub fn routes(route: &mut Router) {
         .middleware(RequireVerifiedEmail)
         .group(|route| {
             route.get("/dashboard", dashboard::show);
+            route.get("/websocket-demo", websocket_demo::index);
+            route.post("/api/websocket/send", websocket_demo::store);
+            route.delete("/api/websocket/message/{message}", websocket_demo::destroy);
         });
 
     route.fallback(async || laravel::abort(404));

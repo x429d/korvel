@@ -63,10 +63,7 @@ pub fn routes(route: &mut Router) {
             .group(|route| {
                 route.post("/two-factor-authentication", two_factor::enable);
                 route.delete("/two-factor-authentication", two_factor::disable);
-                route.post(
-                    "/confirmed-two-factor-authentication",
-                    two_factor::confirm,
-                );
+                route.post("/confirmed-two-factor-authentication", two_factor::confirm);
                 route.get("/two-factor-qr-code", two_factor::qr_code);
                 route.get("/two-factor-secret-key", two_factor::secret_key);
                 route.get("/two-factor-recovery-codes", two_factor::recovery_codes);

@@ -53,7 +53,11 @@ pub async fn show_login() -> Page {
 
 pub async fn login(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Result<Redirect> {
     let limit = Limit::per_minute(5);
-    let key = format!("login:{}|{}", form.email.to_lowercase(), form.request().ip());
+    let key = format!(
+        "login:{}|{}",
+        form.email.to_lowercase(),
+        form.request().ip()
+    );
 
     rate_limit::check(&key, limit).await??;
 

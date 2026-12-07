@@ -42,10 +42,7 @@ pub async fn send_reset_link(
 ) -> laravel::Result<Redirect> {
     passwords.send_reset_link(&form.email).await?;
 
-    Ok(Redirect::back().with(
-        "status",
-        "A reset link will be sent if the account exists.",
-    ))
+    Ok(Redirect::back().with("status", "A reset link will be sent if the account exists."))
 }
 
 #[laravel::auth::page(reset_password)]

@@ -63,7 +63,10 @@ pub async fn store_challenge(
         if let Some(pos) = codes.iter().position(|c| c == recovery_code) {
             codes.remove(pos);
             let encrypted = crypt::encrypt_string(&serde_json::to_string(&codes)?)?;
-            update!(user { two_factor_recovery_codes: Some(encrypted) }).await?;
+            update!(user {
+                two_factor_recovery_codes: Some(encrypted)
+            })
+            .await?;
 
             return complete_two_factor_login(auth, session, &user, &key).await;
         }
@@ -175,7 +178,10 @@ pub async fn regenerate_recovery_codes(
     let codes = generate_recovery_codes();
     let encrypted = crypt::encrypt_string(&serde_json::to_string(&codes)?)?;
 
-    update!(user { two_factor_recovery_codes: Some(encrypted) }).await?;
+    update!(user {
+        two_factor_recovery_codes: Some(encrypted)
+    })
+    .await?;
 
     Ok(Redirect::back())
 }

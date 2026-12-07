@@ -1,4 +1,4 @@
-# Kolema
+# Korvel
 
 <p align="center">
   <strong>Full-stack web application powered by Laravel for Rust, Inertia v3, Vue 3, Tailwind CSS v4, and Vite Plus.</strong>
@@ -147,7 +147,7 @@ docker compose up -d --build
 Run migrations inside the container:
 
 ```bash
-docker compose exec app kolema migrate --force
+docker compose exec app korvel migrate --force
 ```
 
 ---

@@ -32,7 +32,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libssl3 curl nodejs \
     && rm -rf /var/lib/apt/lists/*
 
-COPY --from=builder /app/target/release/kolema /usr/local/bin/kolema
+COPY --from=builder /app/target/release/korvel /usr/local/bin/korvel
 COPY --from=frontend /app/public ./public
 COPY --from=frontend /app/bootstrap/ssr ./bootstrap/ssr
 COPY resources/views ./resources/views
@@ -42,4 +42,4 @@ RUN mkdir -p storage/app storage/logs
 
 EXPOSE 8000
 
-CMD ["kolema"]
+CMD ["korvel"]

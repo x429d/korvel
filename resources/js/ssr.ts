@@ -4,7 +4,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { type DefineComponent, createSSRApp, h } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Kolema';
+const appName = import.meta.env.VITE_APP_NAME || 'Korvel';
 
 createServer(
     (page) =>

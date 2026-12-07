@@ -1,4 +1,4 @@
-# Kolema — Laravel for Rust Application
+# Korvel — Laravel for Rust Application
 
 This is a full-stack **Laravel for Rust** (`laravel-rust`) application with an **Inertia v3 + Vue 3 + TypeScript + Tailwind CSS v4 + Vite Plus** frontend, built-in **Reverb** WebSockets, **Redis** queues, and **TOTP Two-Factor Authentication**.
 

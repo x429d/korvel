@@ -34,7 +34,7 @@ const mainNavItems: NavItem[] = [
 const footerNavItems: NavItem[] = [
     {
         title: 'Github Repo',
-        href: 'https://github.com/x429d/kolema',
+        href: 'https://github.com/x429d/korvel',
         icon: Folder,
     },
     {

@@ -12,7 +12,7 @@ configureEcho({
     namespace: false,
 });
 
-const appName = import.meta.env.VITE_APP_NAME || 'Kolema';
+const appName = import.meta.env.VITE_APP_NAME || 'Korvel';
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

@@ -3,7 +3,7 @@ services:
         build:
             context: '.'
             dockerfile: Dockerfile
-        image: 'kolema/app:latest'
+        image: 'korvel/app:latest'
         ports:
             - '${APP_PORT:-8000}:8000'
         environment:
@@ -14,15 +14,15 @@ services:
             SERVER_HOST: '0.0.0.0'
             SERVER_PORT: '8000'
             DB_CONNECTION: 'mysql'
-            DATABASE_URL: 'mysql://${DB_USERNAME:-kolema}:${DB_PASSWORD:-password}@mysql:3306/${DB_DATABASE:-kolema}'
+            DATABASE_URL: 'mysql://${DB_USERNAME:-korvel}:${DB_PASSWORD:-password}@mysql:3306/${DB_DATABASE:-korvel}'
             REDIS_URL: 'redis://redis:6379'
             SESSION_DRIVER: 'redis'
             CACHE_STORE: 'redis'
             QUEUE_CONNECTION: 'redis'
             BROADCAST_CONNECTION: 'reverb'
-            REVERB_APP_ID: '${REVERB_APP_ID:-kolema-app}'
-            REVERB_APP_KEY: '${REVERB_APP_KEY:-kolema-key}'
-            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-kolema-secret}'
+            REVERB_APP_ID: '${REVERB_APP_ID:-korvel-app}'
+            REVERB_APP_KEY: '${REVERB_APP_KEY:-korvel-key}'
+            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-korvel-secret}'
             REVERB_HOST: 'reverb'
             REVERB_PORT: '8080'
             REVERB_SCHEME: 'http'
@@ -32,7 +32,7 @@ services:
             INERTIA_SSR: 'true'
             INERTIA_SSR_URL: 'http://ssr:13714'
         networks:
-            - kolema
+            - korvel
         depends_on:
             mysql:
                 condition: service_healthy
@@ -44,19 +44,19 @@ services:
                 condition: service_started
 
     worker:
-        image: 'kolema/app:latest'
-        command: ['kolema', 'queue:work']
+        image: 'korvel/app:latest'
+        command: ['korvel', 'queue:work']
         environment:
             APP_ENV: '${APP_ENV:-production}'
             APP_KEY: '${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}'
             DB_CONNECTION: 'mysql'
-            DATABASE_URL: 'mysql://${DB_USERNAME:-kolema}:${DB_PASSWORD:-password}@mysql:3306/${DB_DATABASE:-kolema}'
+            DATABASE_URL: 'mysql://${DB_USERNAME:-korvel}:${DB_PASSWORD:-password}@mysql:3306/${DB_DATABASE:-korvel}'
             REDIS_URL: 'redis://redis:6379'
             QUEUE_CONNECTION: 'redis'
             BROADCAST_CONNECTION: 'reverb'
-            REVERB_APP_ID: '${REVERB_APP_ID:-kolema-app}'
-            REVERB_APP_KEY: '${REVERB_APP_KEY:-kolema-key}'
-            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-kolema-secret}'
+            REVERB_APP_ID: '${REVERB_APP_ID:-korvel-app}'
+            REVERB_APP_KEY: '${REVERB_APP_KEY:-korvel-key}'
+            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-korvel-secret}'
             REVERB_HOST: 'reverb'
             REVERB_PORT: '8080'
             REVERB_SCHEME: 'http'
@@ -64,7 +64,7 @@ services:
             MAIL_HOST: 'mailpit'
             MAIL_PORT: '1025'
         networks:
-            - kolema
+            - korvel
         depends_on:
             mysql:
                 condition: service_healthy
@@ -72,31 +72,31 @@ services:
                 condition: service_healthy
 
     reverb:
-        image: 'kolema/app:latest'
-        command: ['kolema', 'reverb:start', '--host=0.0.0.0', '--port=8080']
+        image: 'korvel/app:latest'
+        command: ['korvel', 'reverb:start', '--host=0.0.0.0', '--port=8080']
         ports:
             - '${REVERB_PORT:-8080}:8080'
         environment:
             APP_ENV: '${APP_ENV:-production}'
             APP_KEY: '${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}'
-            REVERB_APP_ID: '${REVERB_APP_ID:-kolema-app}'
-            REVERB_APP_KEY: '${REVERB_APP_KEY:-kolema-key}'
-            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-kolema-secret}'
+            REVERB_APP_ID: '${REVERB_APP_ID:-korvel-app}'
+            REVERB_APP_KEY: '${REVERB_APP_KEY:-korvel-key}'
+            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-korvel-secret}'
             REVERB_SERVER_HOST: '0.0.0.0'
             REVERB_SERVER_PORT: '8080'
         networks:
-            - kolema
+            - korvel
         depends_on:
             redis:
                 condition: service_healthy
 
     ssr:
-        image: 'kolema/app:latest'
+        image: 'korvel/app:latest'
         command: ['node', 'bootstrap/ssr/ssr.js']
         ports:
             - '${SSR_PORT:-13714}:13714'
         networks:
-            - kolema
+            - korvel
 
     mysql:
         image: 'mysql:8.4'
@@ -104,13 +104,13 @@ services:
             - '${FORWARD_DB_PORT:-3306}:3306'
         environment:
             MYSQL_ROOT_PASSWORD: '${DB_PASSWORD:-password}'
-            MYSQL_DATABASE: '${DB_DATABASE:-kolema}'
-            MYSQL_USER: '${DB_USERNAME:-kolema}'
+            MYSQL_DATABASE: '${DB_DATABASE:-korvel}'
+            MYSQL_USER: '${DB_USERNAME:-korvel}'
             MYSQL_PASSWORD: '${DB_PASSWORD:-password}'
         volumes:
-            - 'kolema-mysql:/var/lib/mysql'
+            - 'korvel-mysql:/var/lib/mysql'
         networks:
-            - kolema
+            - korvel
         healthcheck:
             test:
                 - CMD
@@ -127,9 +127,9 @@ services:
         ports:
             - '${FORWARD_REDIS_PORT:-6379}:6379'
         volumes:
-            - 'kolema-redis:/data'
+            - 'korvel-redis:/data'
         networks:
-            - kolema
+            - korvel
         healthcheck:
             test:
                 - CMD
@@ -144,14 +144,14 @@ services:
             - '${FORWARD_MAILPIT_PORT:-1025}:1025'
             - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025'
         networks:
-            - kolema
+            - korvel
 
 networks:
-    kolema:
+    korvel:
         driver: bridge
 
 volumes:
-    kolema-mysql:
+    korvel-mysql:
         driver: local
-    kolema-redis:
+    korvel-redis:
         driver: local

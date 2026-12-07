@@ -1,100 +1,157 @@
 services:
-    laravel.test:
+    app:
         build:
-            context: './docker/8.4'
+            context: '.'
             dockerfile: Dockerfile
-            args:
-                WWWGROUP: '${WWWGROUP}'
-        image: 'sail-8.4/app'
-        extra_hosts:
-            - 'host.docker.internal:host-gateway'
+        image: 'kolema/app:latest'
         ports:
-            - '${APP_PORT:-80}:80'
-            - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
-            - '${SSR_PORT:-13714}:13714'
+            - '${APP_PORT:-8000}:8000'
         environment:
-            WWWUSER: '${WWWUSER}'
-            LARAVEL_SAIL: 1
-            XDEBUG_MODE: '${SAIL_XDEBUG_MODE:-off}'
-            XDEBUG_CONFIG: '${SAIL_XDEBUG_CONFIG:-client_host=host.docker.internal}'
-            IGNITION_LOCAL_SITES_PATH: '${PWD}'
-        volumes:
-            - '.:/var/www/html'
+            APP_ENV: '${APP_ENV:-production}'
+            APP_DEBUG: '${APP_DEBUG:-false}'
+            APP_KEY: '${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}'
+            APP_URL: '${APP_URL:-http://localhost:8000}'
+            SERVER_HOST: '0.0.0.0'
+            SERVER_PORT: '8000'
+            DB_CONNECTION: 'mysql'
+            DATABASE_URL: 'mysql://${DB_USERNAME:-kolema}:${DB_PASSWORD:-password}@mysql:3306/${DB_DATABASE:-kolema}'
+            REDIS_URL: 'redis://redis:6379'
+            SESSION_DRIVER: 'redis'
+            CACHE_STORE: 'redis'
+            QUEUE_CONNECTION: 'redis'
+            BROADCAST_CONNECTION: 'reverb'
+            REVERB_APP_ID: '${REVERB_APP_ID:-kolema-app}'
+            REVERB_APP_KEY: '${REVERB_APP_KEY:-kolema-key}'
+            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-kolema-secret}'
+            REVERB_HOST: 'reverb'
+            REVERB_PORT: '8080'
+            REVERB_SCHEME: 'http'
+            MAIL_MAILER: 'smtp'
+            MAIL_HOST: 'mailpit'
+            MAIL_PORT: '1025'
+            INERTIA_SSR: 'true'
+            INERTIA_SSR_URL: 'http://ssr:13714'
         networks:
-            - sail
+            - kolema
         depends_on:
-            - mysql
-            - redis
-            - mailpit
-            - reverb
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+            reverb:
+                condition: service_started
+            ssr:
+                condition: service_started
+
+    worker:
+        image: 'kolema/app:latest'
+        command: ['kolema', 'queue:work']
+        environment:
+            APP_ENV: '${APP_ENV:-production}'
+            APP_KEY: '${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}'
+            DB_CONNECTION: 'mysql'
+            DATABASE_URL: 'mysql://${DB_USERNAME:-kolema}:${DB_PASSWORD:-password}@mysql:3306/${DB_DATABASE:-kolema}'
+            REDIS_URL: 'redis://redis:6379'
+            QUEUE_CONNECTION: 'redis'
+            BROADCAST_CONNECTION: 'reverb'
+            REVERB_APP_ID: '${REVERB_APP_ID:-kolema-app}'
+            REVERB_APP_KEY: '${REVERB_APP_KEY:-kolema-key}'
+            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-kolema-secret}'
+            REVERB_HOST: 'reverb'
+            REVERB_PORT: '8080'
+            REVERB_SCHEME: 'http'
+            MAIL_MAILER: 'smtp'
+            MAIL_HOST: 'mailpit'
+            MAIL_PORT: '1025'
+        networks:
+            - kolema
+        depends_on:
+            mysql:
+                condition: service_healthy
+            redis:
+                condition: service_healthy
+
     reverb:
-        image: sail-8.4/app
-        command: php artisan reverb:start --host=0.0.0.0 --port=8080
+        image: 'kolema/app:latest'
+        command: ['kolema', 'reverb:start', '--host=0.0.0.0', '--port=8080']
         ports:
             - '${REVERB_PORT:-8080}:8080'
         environment:
-            WWWUSER: '${WWWUSER}'
-            LARAVEL_SAIL: 1
-            IGNITION_LOCAL_SITES_PATH: '${PWD}'
-        volumes:
-            - '.:/var/www/html'
+            APP_ENV: '${APP_ENV:-production}'
+            APP_KEY: '${APP_KEY:-base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=}'
+            REVERB_APP_ID: '${REVERB_APP_ID:-kolema-app}'
+            REVERB_APP_KEY: '${REVERB_APP_KEY:-kolema-key}'
+            REVERB_APP_SECRET: '${REVERB_APP_SECRET:-kolema-secret}'
+            REVERB_SERVER_HOST: '0.0.0.0'
+            REVERB_SERVER_PORT: '8080'
         networks:
-            - sail
+            - kolema
         depends_on:
-            - redis
-            - mysql
+            redis:
+                condition: service_healthy
+
+    ssr:
+        image: 'kolema/app:latest'
+        command: ['node', 'bootstrap/ssr/ssr.js']
+        ports:
+            - '${SSR_PORT:-13714}:13714'
+        networks:
+            - kolema
+
     mysql:
-        image: 'mysql/mysql-server:8.0'
+        image: 'mysql:8.4'
         ports:
             - '${FORWARD_DB_PORT:-3306}:3306'
         environment:
-            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD}'
-            MYSQL_ROOT_HOST: '%'
-            MYSQL_DATABASE: '${DB_DATABASE}'
-            MYSQL_USER: '${DB_USERNAME}'
-            MYSQL_PASSWORD: '${DB_PASSWORD}'
-            MYSQL_ALLOW_EMPTY_PASSWORD: 1
-            MYSQL_EXTRA_OPTIONS: '${MYSQL_EXTRA_OPTIONS:-}'
+            MYSQL_ROOT_PASSWORD: '${DB_PASSWORD:-password}'
+            MYSQL_DATABASE: '${DB_DATABASE:-kolema}'
+            MYSQL_USER: '${DB_USERNAME:-kolema}'
+            MYSQL_PASSWORD: '${DB_PASSWORD:-password}'
         volumes:
-            - 'sail-mysql:/var/lib/mysql'
-            - './docker/mysql/create-testing-database.sh:/docker-entrypoint-initdb.d/10-create-testing-database.sh'
+            - 'kolema-mysql:/var/lib/mysql'
         networks:
-            - sail
+            - kolema
         healthcheck:
             test:
                 - CMD
                 - mysqladmin
                 - ping
-                - '-p${DB_PASSWORD}'
-            retries: 3
+                - '-h'
+                - '127.0.0.1'
+                - '-p${DB_PASSWORD:-password}'
+            retries: 5
             timeout: 5s
+
     redis:
-        image: 'redis:alpine'
+        image: 'redis:7-alpine'
         ports:
             - '${FORWARD_REDIS_PORT:-6379}:6379'
         volumes:
-            - 'sail-redis:/data'
+            - 'kolema-redis:/data'
         networks:
-            - sail
+            - kolema
         healthcheck:
             test:
                 - CMD
                 - redis-cli
                 - ping
-            retries: 3
+            retries: 5
             timeout: 5s
+
     mailpit:
         image: 'axllent/mailpit:latest'
         ports:
             - '${FORWARD_MAILPIT_PORT:-1025}:1025'
             - '${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025'
         networks:
-            - sail
+            - kolema
+
 networks:
-    sail:
+    kolema:
         driver: bridge
+
 volumes:
-    sail-mysql:
+    kolema-mysql:
         driver: local
-    sail-redis:
+    kolema-redis:
         driver: local

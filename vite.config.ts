@@ -20,7 +20,14 @@ export default defineConfig({
         printWidth: 100,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**', '.agents/**', '.gemini/**', '.github/**'],
+        ignorePatterns: [
+            '**/*.md',
+            'resources/views/**',
+            'resources/js/components/ui/**',
+            '.agents/**',
+            '.gemini/**',
+            '.github/**',
+        ],
     },
     plugins: lazyPlugins(() => [
         laravel({

@@ -4,12 +4,8 @@ use laravel::broadcast;
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn websocket_demo_page_requires_auth_and_displays_messages(
-    app: Application,
-) -> laravel::Result<()> {
-    app.get("/websocket-demo")
-        .await
-        .assert_redirect_to("/login");
+async fn websocket_demo_page_requires_auth_and_displays_messages(app: Application) -> laravel::Result<()> {
+    app.get("/websocket-demo").await.assert_redirect_to("/login");
 
     let user = User::factory().create().await?;
     Message::factory().count(3).create().await?;
@@ -28,9 +24,7 @@ async fn websocket_demo_page_requires_auth_and_displays_messages(
 }
 
 #[laravel::test]
-async fn sending_a_message_persists_it_and_broadcasts_event(
-    app: Application,
-) -> laravel::Result<()> {
+async fn sending_a_message_persists_it_and_broadcasts_event(app: Application) -> laravel::Result<()> {
     let broadcasts = broadcast::fake();
     let user = User::factory().create().await?;
 
@@ -60,9 +54,7 @@ async fn sending_a_message_persists_it_and_broadcasts_event(
 }
 
 #[laravel::test]
-async fn sending_a_message_validates_required_and_max_length(
-    app: Application,
-) -> laravel::Result<()> {
+async fn sending_a_message_validates_required_and_max_length(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
     app.post("/api/websocket/send")
@@ -82,21 +74,13 @@ async fn sending_a_message_validates_required_and_max_length(
 }
 
 #[laravel::test]
-async fn user_can_delete_own_message_but_not_another_users_message(
-    app: Application,
-) -> laravel::Result<()> {
+async fn user_can_delete_own_message_but_not_another_users_message(app: Application) -> laravel::Result<()> {
     let broadcasts = broadcast::fake();
     let user = User::factory().create().await?;
     let other_user = User::factory().create().await?;
 
-    let own_message = Message::factory()
-        .for_(Message::user, &user)
-        .create()
-        .await?;
-    let other_message = Message::factory()
-        .for_(Message::user, &other_user)
-        .create()
-        .await?;
+    let own_message = Message::factory().for_(Message::user, &user).create().await?;
+    let other_message = Message::factory().for_(Message::user, &other_user).create().await?;
 
     app.delete(format!("/api/websocket/message/{}", other_message.id))
         .acting_as(&user)
@@ -131,9 +115,7 @@ fn app_with_reverb() -> Application {
 }
 
 #[laravel::test(app = app_with_reverb)]
-async fn broadcasting_auth_authorizes_demo_channel_for_authenticated_users(
-    app: Application,
-) -> laravel::Result<()> {
+async fn broadcasting_auth_authorizes_demo_channel_for_authenticated_users(app: Application) -> laravel::Result<()> {
     app.post("/broadcasting/auth")
         .form([("socket_id", "123.456"), ("channel_name", "private-demo")])
         .await

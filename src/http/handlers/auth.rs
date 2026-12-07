@@ -53,11 +53,7 @@ pub async fn show_login() -> Page {
 
 pub async fn login(auth: Auth<User>, form: ValidRequest<Login>) -> laravel::Result<Redirect> {
     let limit = Limit::per_minute(5);
-    let key = format!(
-        "login:{}|{}",
-        form.email.to_lowercase(),
-        form.request().ip()
-    );
+    let key = format!("login:{}|{}", form.email.to_lowercase(), form.request().ip());
 
     rate_limit::check(&key, limit).await??;
 
@@ -114,10 +110,7 @@ pub async fn show_confirm_password() -> Page {
     inertia::render("auth/ConfirmPassword", props! {})
 }
 
-pub async fn confirm_password(
-    session: Session,
-    Valid(_form): Valid<ConfirmPassword>,
-) -> laravel::Result<Redirect> {
+pub async fn confirm_password(session: Session, Valid(_form): Valid<ConfirmPassword>) -> laravel::Result<Redirect> {
     session.put("auth.password_confirmed_at", laravel::now().timestamp());
 
     Ok(Redirect::intended(dashboard::show, ()))

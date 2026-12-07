@@ -63,9 +63,7 @@ pub async fn reset_password(
     passwords: Passwords<User>,
     Valid(form): Valid<ResetPassword>,
 ) -> laravel::Result<Redirect> {
-    passwords
-        .reset(&form.email, &form.token, &form.password)
-        .await?;
+    passwords.reset(&form.email, &form.token, &form.password).await?;
 
     Ok(redirect!(auth::show_login).with("status", "Your password has been reset."))
 }

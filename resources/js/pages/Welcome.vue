@@ -76,7 +76,7 @@ withDefaults(
                             <span>
                                 Read the
                                 <a
-                                    href="https://laravel.com/docs"
+                                    href="https://laravel.com/rust/docs"
                                     target="_blank"
                                     class="ml-1 inline-flex items-center space-x-1 font-medium text-[#f53003] underline underline-offset-4 dark:text-[#FF4433]"
                                 >

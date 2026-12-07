@@ -3,9 +3,7 @@ use laravel::testing::prelude::*;
 use totp_rs::{Algorithm, Secret, TOTP};
 
 #[laravel::test]
-async fn settings_profile_can_be_viewed_updated_and_deleted(
-    app: Application,
-) -> laravel::Result<()> {
+async fn settings_profile_can_be_viewed_updated_and_deleted(app: Application) -> laravel::Result<()> {
     let user = User::factory().create().await?;
 
     app.get("/settings")
@@ -97,10 +95,7 @@ async fn settings_password_and_appearance_work(app: Application) -> laravel::Res
         .assert_redirect();
 
     app.post("/login")
-        .form([
-            ("email", user.email.as_str()),
-            ("password", "NewStrongPass123!"),
-        ])
+        .form([("email", user.email.as_str()), ("password", "NewStrongPass123!")])
         .await
         .assert_redirect_to("/dashboard")
         .assert_authenticated_as(&user);
@@ -120,10 +115,7 @@ async fn two_factor_settings_require_password_confirmation_and_support_full_totp
         .await;
     login_response.assert_redirect_to("/dashboard");
 
-    let unconfirmed_redirect = app
-        .get("/settings/two-factor")
-        .with_cookies_from(&login_response)
-        .await;
+    let unconfirmed_redirect = app.get("/settings/two-factor").with_cookies_from(&login_response).await;
     unconfirmed_redirect.assert_redirect_to("/user/confirm-password");
 
     let confirm_response = app
@@ -162,9 +154,7 @@ async fn two_factor_settings_require_password_confirmation_and_support_full_totp
         .await;
     secret_response.assert_ok();
     let secret_body = secret_response.json();
-    let secret_key = secret_body["secretKey"]
-        .as_str()
-        .expect("secretKey should be present");
+    let secret_key = secret_body["secretKey"].as_str().expect("secretKey should be present");
 
     app.post("/user/confirmed-two-factor-authentication")
         .with_cookies_from(&confirm_response)
@@ -208,9 +198,7 @@ async fn two_factor_settings_require_password_confirmation_and_support_full_totp
         .assert_redirect_to("/")
         .assert_guest();
 
-    app.get("/two-factor-challenge")
-        .await
-        .assert_redirect_to("/login");
+    app.get("/two-factor-challenge").await.assert_redirect_to("/login");
 
     let challenge_redirect = app
         .post("/login")

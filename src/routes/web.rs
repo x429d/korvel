@@ -2,9 +2,7 @@ use laravel::auth::{Authenticate, RedirectIfAuthenticated, RequireVerifiedEmail}
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::handlers::{
-    auth, dashboard, passwords, settings, two_factor, verification, websocket_demo, welcome,
-};
+use crate::http::handlers::{auth, dashboard, passwords, settings, two_factor, verification, websocket_demo, welcome};
 use crate::http::middleware::require_confirmed_password;
 
 pub fn routes(route: &mut Router) {
@@ -67,10 +65,7 @@ pub fn routes(route: &mut Router) {
                 route.get("/two-factor-qr-code", two_factor::qr_code);
                 route.get("/two-factor-secret-key", two_factor::secret_key);
                 route.get("/two-factor-recovery-codes", two_factor::recovery_codes);
-                route.post(
-                    "/two-factor-recovery-codes",
-                    two_factor::regenerate_recovery_codes,
-                );
+                route.post("/two-factor-recovery-codes", two_factor::regenerate_recovery_codes);
             });
     });
 

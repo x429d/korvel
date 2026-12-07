@@ -17,9 +17,7 @@ async fn guests_are_redirected_from_dashboard_to_login(app: Application) {
 }
 
 #[laravel::test]
-async fn unverified_users_are_redirected_from_dashboard_to_verification(
-    app: Application,
-) -> laravel::Result<()> {
+async fn unverified_users_are_redirected_from_dashboard_to_verification(app: Application) -> laravel::Result<()> {
     let user = User::factory().unverified().create().await?;
 
     app.get("/dashboard")

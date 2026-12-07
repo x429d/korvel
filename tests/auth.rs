@@ -24,9 +24,7 @@ async fn users_can_authenticate_using_login_screen(app: Application) -> laravel:
         .form([("email", user.email.as_str()), ("password", "password")])
         .await;
 
-    response
-        .assert_redirect_to("/dashboard")
-        .assert_authenticated_as(&user);
+    response.assert_redirect_to("/dashboard").assert_authenticated_as(&user);
 
     Ok(())
 }
@@ -36,10 +34,7 @@ async fn users_cannot_authenticate_with_invalid_password(app: Application) -> la
     let user = create!(User::factory() { password: "password" }).await?;
 
     app.post("/login")
-        .form([
-            ("email", user.email.as_str()),
-            ("password", "wrong-password"),
-        ])
+        .form([("email", user.email.as_str()), ("password", "wrong-password")])
         .await
         .assert_invalid(&["email"])
         .assert_guest();
@@ -53,19 +48,13 @@ async fn login_attempts_are_rate_limited(app: Application) -> laravel::Result<()
 
     for _ in 0..5 {
         app.post("/login")
-            .form([
-                ("email", user.email.as_str()),
-                ("password", "wrong-password"),
-            ])
+            .form([("email", user.email.as_str()), ("password", "wrong-password")])
             .await
             .assert_invalid(&["email"]);
     }
 
     app.post("/login")
-        .form([
-            ("email", user.email.as_str()),
-            ("password", "wrong-password"),
-        ])
+        .form([("email", user.email.as_str()), ("password", "wrong-password")])
         .await
         .assert_too_many_requests();
 
@@ -95,9 +84,7 @@ async fn registration_screen_can_be_rendered(app: Application) {
 }
 
 #[laravel::test]
-async fn new_users_can_register_and_receive_verification_email(
-    app: Application,
-) -> laravel::Result<()> {
+async fn new_users_can_register_and_receive_verification_email(app: Application) -> laravel::Result<()> {
     let mail = mail::fake();
 
     let response = app
@@ -110,9 +97,7 @@ async fn new_users_can_register_and_receive_verification_email(
         ])
         .await;
 
-    response
-        .assert_redirect_to("/dashboard")
-        .assert_authenticated();
+    response.assert_redirect_to("/dashboard").assert_authenticated();
     app.assert_database_has(
         "users",
         json!({
@@ -128,12 +113,8 @@ async fn new_users_can_register_and_receive_verification_email(
 }
 
 #[laravel::test]
-async fn confirm_password_screen_requires_auth_and_renders(
-    app: Application,
-) -> laravel::Result<()> {
-    app.get("/user/confirm-password")
-        .await
-        .assert_redirect_to("/login");
+async fn confirm_password_screen_requires_auth_and_renders(app: Application) -> laravel::Result<()> {
+    app.get("/user/confirm-password").await.assert_redirect_to("/login");
 
     let user = User::factory().create().await?;
 

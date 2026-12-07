@@ -21,9 +21,7 @@ async fn queue_test_endpoint_dispatches_job_with_delay(app: Application) {
                 })
         });
 
-    queue.assert_pushed_where::<LogRequestJob>(|job| {
-        job.delay() == 1.seconds() && job.request_data["method"] == "GET"
-    });
+    queue.assert_pushed_where::<LogRequestJob>(|job| job.delay() == 1.seconds() && job.request_data["method"] == "GET");
 }
 
 #[laravel::test]
@@ -39,10 +37,7 @@ async fn queue_test_post_endpoint_forwards_json_payload(app: Application) {
                 .has("queued_at")
                 .scope("data", |data| {
                     data.equals("method", "POST")
-                        .equals(
-                            "payload",
-                            json!({ "test_key": "test_value", "number": 123 }),
-                        )
+                        .equals("payload", json!({ "test_key": "test_value", "number": 123 }))
                         .etc()
                 })
         });

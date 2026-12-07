@@ -4,9 +4,7 @@ use laravel::mail;
 use laravel::testing::prelude::*;
 
 #[laravel::test]
-async fn forgot_password_screen_renders_and_queues_reset_email(
-    app: Application,
-) -> laravel::Result<()> {
+async fn forgot_password_screen_renders_and_queues_reset_email(app: Application) -> laravel::Result<()> {
     let mail = mail::fake();
     let user = User::factory().create().await?;
 
@@ -135,10 +133,7 @@ async fn user_can_verify_email_via_signed_link_and_invalid_link_does_not_verify(
     let still_unverified = User::find_or_fail(user.id).await?;
     assert!(!still_unverified.has_verified_email());
 
-    app.get(link)
-        .acting_as(&user)
-        .await
-        .assert_redirect_to("/dashboard");
+    app.get(link).acting_as(&user).await.assert_redirect_to("/dashboard");
 
     let refreshed = User::find_or_fail(user.id).await?;
     assert!(refreshed.has_verified_email());

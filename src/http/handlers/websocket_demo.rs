@@ -83,10 +83,7 @@ pub async fn store(
     Ok(Redirect::back())
 }
 
-pub async fn destroy(
-    Authenticated(user): Authenticated<User>,
-    message: Message,
-) -> laravel::Result<Redirect> {
+pub async fn destroy(Authenticated(user): Authenticated<User>, message: Message) -> laravel::Result<Redirect> {
     user.authorize(MessagePolicy::delete, &message).await?;
 
     let message_id = message.id;

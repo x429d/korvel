@@ -172,9 +172,7 @@ pub async fn recovery_codes(Authenticated(user): Authenticated<User>) -> laravel
     Ok(Json(codes).into_response())
 }
 
-pub async fn regenerate_recovery_codes(
-    Authenticated(mut user): Authenticated<User>,
-) -> laravel::Result<Redirect> {
+pub async fn regenerate_recovery_codes(Authenticated(mut user): Authenticated<User>) -> laravel::Result<Redirect> {
     let codes = generate_recovery_codes();
     let encrypted = crypt::encrypt_string(&serde_json::to_string(&codes)?)?;
 
@@ -206,15 +204,7 @@ fn build_totp(user: &User, base32_secret: &str) -> laravel::Result<TOTP> {
     let issuer = laravel::config().app.name.replace(':', "");
     let account = user.email.replace(':', "");
 
-    Ok(TOTP::new(
-        Algorithm::SHA1,
-        6,
-        1,
-        30,
-        secret,
-        Some(issuer),
-        account,
-    )?)
+    Ok(TOTP::new(Algorithm::SHA1, 6, 1, 30, secret, Some(issuer), account)?)
 }
 
 fn verify_totp(user: &User, code: &str) -> laravel::Result<bool> {

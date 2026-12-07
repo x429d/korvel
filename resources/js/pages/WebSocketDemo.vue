@@ -209,8 +209,11 @@ const formatTime = (timestamp: string) =>
                     class="list-inside list-disc space-y-1 text-sm text-blue-800 dark:text-blue-400"
                 >
                     <li>Используется хук <code>useEcho()</code> из @laravel/echo-vue</li>
-                    <li>Подписка на публичный канал <code>'demo'</code></li>
-                    <li>Событие <code>MessageSent</code> транслируется через Laravel Reverb</li>
+                    <li>Подписка на приватный канал <code>'demo'</code></li>
+                    <li>
+                        События <code>MessageSentEvent</code> и
+                        <code>MessageDeletedEvent</code> транслируются через Laravel Reverb
+                    </li>
                     <li>Все подключенные клиенты получают сообщения в реальном времени</li>
                 </ul>
             </div>

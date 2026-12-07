@@ -25,9 +25,7 @@ const hasSetupData = computed<boolean>(
 export const useTwoFactorAuth = () => {
     const fetchQrCode = async (): Promise<void> => {
         try {
-            const { svg } = await fetchJson<{ svg: string; url: string }>(
-                qrCode.url(),
-            );
+            const { svg } = await fetchJson<{ svg: string; url: string }>(qrCode.url());
 
             qrCodeSvg.value = svg;
         } catch {
@@ -38,9 +36,7 @@ export const useTwoFactorAuth = () => {
 
     const fetchSetupKey = async (): Promise<void> => {
         try {
-            const { secretKey: key } = await fetchJson<{ secretKey: string }>(
-                secretKey.url(),
-            );
+            const { secretKey: key } = await fetchJson<{ secretKey: string }>(secretKey.url());
 
             manualSetupKey.value = key;
         } catch {
@@ -68,9 +64,7 @@ export const useTwoFactorAuth = () => {
     const fetchRecoveryCodes = async (): Promise<void> => {
         try {
             clearErrors();
-            recoveryCodesList.value = await fetchJson<string[]>(
-                recoveryCodes.url(),
-            );
+            recoveryCodesList.value = await fetchJson<string[]>(recoveryCodes.url());
         } catch {
             errors.value.push('Failed to fetch recovery codes');
             recoveryCodesList.value = [];

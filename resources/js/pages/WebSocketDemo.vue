@@ -25,9 +25,7 @@ interface Props {
 
 const props = defineProps<Props>();
 
-const breadcrumbs: BreadcrumbItem[] = [
-    { title: 'WebSocket Demo', href: demo().url },
-];
+const breadcrumbs: BreadcrumbItem[] = [{ title: 'WebSocket Demo', href: demo().url }];
 
 const messages = ref<Message[]>(props.initialMessages || []);
 const isConnected = ref(false);
@@ -35,7 +33,6 @@ const isConnected = ref(false);
 const form = useForm({
     message: '',
 });
-
 
 if (typeof window !== 'undefined') {
     const { channel } = useEcho<Message>('demo');
@@ -51,9 +48,9 @@ if (typeof window !== 'undefined') {
         scrollToBottom();
     });
 
-    channel().listen('MessageDeletedEvent', (data: { messageId: number; }) => {
+    channel().listen('MessageDeletedEvent', (data: { messageId: number }) => {
         console.log('Message deleted:', data);
-        const index = messages.value.findIndex(m => m.id === data.messageId);
+        const index = messages.value.findIndex((m) => m.id === data.messageId);
         if (index !== -1) {
             messages.value.splice(index, 1);
         }
@@ -93,44 +90,33 @@ const formatTime = (timestamp: string) =>
 </script>
 
 <template>
-
     <Head title="WebSocket Demo" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="mx-auto max-w-4xl p-6">
             <!-- Header -->
             <div class="mb-6">
-                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">
-                    WebSocket Demo
-                </h1>
+                <h1 class="text-3xl font-bold text-gray-900 dark:text-white">WebSocket Demo</h1>
                 <p class="mt-2 text-gray-600 dark:text-gray-400">
-                    Демонстрация работы Laravel Reverb с использованием хука
-                    useEcho
+                    Демонстрация работы Laravel Reverb с использованием хука useEcho
                 </p>
             </div>
 
             <!-- Connection Status -->
             <div class="mb-4 flex items-center gap-2">
-                <div :class="[
-                    'h-3 w-3 rounded-full',
-                    isConnected ? 'bg-green-500' : 'bg-red-500',
-                ]" />
+                <div
+                    :class="['h-3 w-3 rounded-full', isConnected ? 'bg-green-500' : 'bg-red-500']"
+                />
                 <span class="text-sm text-gray-600 dark:text-gray-400">
-                    {{
-                        isConnected
-                            ? 'Подключено к WebSocket'
-                            : 'Отключено от WebSocket'
-                    }}
+                    {{ isConnected ? 'Подключено к WebSocket' : 'Отключено от WebSocket' }}
                 </span>
             </div>
 
             <!-- Messages Container -->
             <div
-                class="mb-4 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800">
-                <div
-                    id="messages-container"
-                    class="h-96 space-y-3 overflow-y-auto p-4"
-                >
+                class="mb-4 rounded-lg border border-gray-200 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800"
+            >
+                <div id="messages-container" class="h-96 space-y-3 overflow-y-auto p-4">
                     <div
                         v-if="messages.length === 0"
                         class="flex h-full items-center justify-center text-gray-500 dark:text-gray-400"
@@ -181,7 +167,6 @@ const formatTime = (timestamp: string) =>
 
             <!-- Input Form -->
             <div class="space-y-3">
-
                 <div>
                     <label
                         for="message"
@@ -207,36 +192,26 @@ const formatTime = (timestamp: string) =>
                             {{ form.processing ? 'Отправка...' : 'Отправить' }}
                         </button>
                     </div>
-                    <div
-                        v-if="form.errors.message"
-                        class="mt-1 text-sm text-red-600"
-                    >
+                    <div v-if="form.errors.message" class="mt-1 text-sm text-red-600">
                         {{ form.errors.message }}
                     </div>
                 </div>
             </div>
 
             <!-- Info Box -->
-            <div class="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-900/20">
+            <div
+                class="mt-6 rounded-lg border border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-900/20"
+            >
                 <h3 class="mb-2 font-semibold text-blue-900 dark:text-blue-300">
                     Как это работает:
                 </h3>
-                <ul class="list-inside list-disc space-y-1 text-sm text-blue-800 dark:text-blue-400">
-                    <li>
-                        Используется хук <code>useEcho()</code> из
-                        @laravel/echo-vue
-                    </li>
-                    <li>
-                        Подписка на публичный канал <code>'demo'</code>
-                    </li>
-                    <li>
-                        Событие <code>MessageSent</code> транслируется через
-                        Laravel Reverb
-                    </li>
-                    <li>
-                        Все подключенные клиенты получают сообщения в реальном
-                        времени
-                    </li>
+                <ul
+                    class="list-inside list-disc space-y-1 text-sm text-blue-800 dark:text-blue-400"
+                >
+                    <li>Используется хук <code>useEcho()</code> из @laravel/echo-vue</li>
+                    <li>Подписка на публичный канал <code>'demo'</code></li>
+                    <li>Событие <code>MessageSent</code> транслируется через Laravel Reverb</li>
+                    <li>Все подключенные клиенты получают сообщения в реальном времени</li>
                 </ul>
             </div>
         </div>

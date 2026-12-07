@@ -1,20 +1,36 @@
-import { wayfinder } from '@laravel/vite-plugin-wayfinder';
+import inertia from '@inertiajs/vite';
 import tailwindcss from '@tailwindcss/vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
-import { defineConfig } from 'vite';
+import { defineConfig, lazyPlugins } from 'vite-plus';
 
 export default defineConfig({
-    plugins: [
+    lint: {
+        ignorePatterns: [
+            'public/**',
+            'bootstrap/ssr/**',
+            'storage/**',
+            'target/**',
+            '.agents/**',
+            '.gemini/**',
+        ],
+        options: { denyWarnings: false, typeAware: false, typeCheck: false },
+    },
+    fmt: {
+        printWidth: 100,
+        tabWidth: 4,
+        singleQuote: true,
+        ignorePatterns: ['**/*.md', 'resources/views/**', '.agents/**', '.gemini/**', '.github/**'],
+    },
+    plugins: lazyPlugins(() => [
         laravel({
             input: ['resources/js/app.ts'],
             ssr: 'resources/js/ssr.ts',
-            refresh: true,
+            refresh: ['resources/views/**'],
+            detectTls: false,
         }),
+        inertia(),
         tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
         vue({
             template: {
                 transformAssetUrls: {
@@ -23,5 +39,9 @@ export default defineConfig({
                 },
             },
         }),
-    ],
+    ]),
+    server: {
+        host: 'localhost',
+        watch: { ignored: ['**/storage/**', '**/target/**'] },
+    },
 });

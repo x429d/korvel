@@ -16,7 +16,7 @@ import { type NavItem } from '@/types';
 import { Link } from '@inertiajs/vue3';
 import { BookOpen, Folder, LayoutGrid, MessageCircle } from 'lucide-vue-next';
 import AppLogo from './AppLogo.vue';
-import {demo} from '@/routes/websocket';
+import { demo } from '@/routes/websocket';
 
 const mainNavItems: NavItem[] = [
     {
@@ -27,7 +27,7 @@ const mainNavItems: NavItem[] = [
     {
         title: 'WebSocket Demo',
         href: demo(),
-        icon: MessageCircle
+        icon: MessageCircle,
     },
 ];
 

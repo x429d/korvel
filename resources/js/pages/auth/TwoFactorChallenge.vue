@@ -2,11 +2,7 @@
 import InputError from '@/components/InputError.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import {
-    PinInput,
-    PinInputGroup,
-    PinInputSlot,
-} from '@/components/ui/pin-input';
+import { PinInput, PinInputGroup, PinInputSlot } from '@/components/ui/pin-input';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { store } from '@/routes/two-factor/login';
 import { Form, Head } from '@inertiajs/vue3';
@@ -30,8 +26,7 @@ const authConfigContent = computed<AuthConfigContent>(() => {
 
     return {
         title: 'Authentication Code',
-        description:
-            'Enter the authentication code provided by your authenticator application.',
+        description: 'Enter the authentication code provided by your authenticator application.',
         toggleText: 'login using a recovery code',
     };
 });
@@ -49,10 +44,7 @@ const codeValue = computed<string>(() => code.value.join(''));
 </script>
 
 <template>
-    <AuthLayout
-        :title="authConfigContent.title"
-        :description="authConfigContent.description"
-    >
+    <AuthLayout :title="authConfigContent.title" :description="authConfigContent.description">
         <Head title="Two-Factor Authentication" />
 
         <div class="space-y-6">
@@ -65,17 +57,9 @@ const codeValue = computed<string>(() => code.value.join(''));
                     #default="{ errors, processing, clearErrors }"
                 >
                     <input type="hidden" name="code" :value="codeValue" />
-                    <div
-                        class="flex flex-col items-center justify-center space-y-3 text-center"
-                    >
+                    <div class="flex flex-col items-center justify-center space-y-3 text-center">
                         <div class="flex w-full items-center justify-center">
-                            <PinInput
-                                id="otp"
-                                placeholder="○"
-                                v-model="code"
-                                type="number"
-                                otp
-                            >
+                            <PinInput id="otp" placeholder="○" v-model="code" type="number" otp>
                                 <PinInputGroup>
                                     <PinInputSlot
                                         v-for="(id, index) in 6"
@@ -89,9 +73,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                         </div>
                         <InputError :message="errors.code" />
                     </div>
-                    <Button type="submit" class="w-full" :disabled="processing"
-                        >Continue</Button
-                    >
+                    <Button type="submit" class="w-full" :disabled="processing">Continue</Button>
                     <div class="text-center text-sm text-muted-foreground">
                         <span>or you can </span>
                         <button
@@ -120,9 +102,7 @@ const codeValue = computed<string>(() => code.value.join(''));
                         required
                     />
                     <InputError :message="errors.recovery_code" />
-                    <Button type="submit" class="w-full" :disabled="processing"
-                        >Continue</Button
-                    >
+                    <Button type="submit" class="w-full" :disabled="processing">Continue</Button>
 
                     <div class="text-center text-sm text-muted-foreground">
                         <span>or you can </span>

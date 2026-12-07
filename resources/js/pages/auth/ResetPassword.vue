@@ -18,10 +18,7 @@ const inputEmail = ref(props.email);
 </script>
 
 <template>
-    <AuthLayout
-        title="Reset password"
-        description="Please enter your new password below"
-    >
+    <AuthLayout title="Reset password" description="Please enter your new password below">
         <Head title="Reset password" />
 
         <Form
@@ -60,9 +57,7 @@ const inputEmail = ref(props.email);
                 </div>
 
                 <div class="grid gap-2">
-                    <Label for="password_confirmation">
-                        Confirm Password
-                    </Label>
+                    <Label for="password_confirmation"> Confirm Password </Label>
                     <Input
                         id="password_confirmation"
                         type="password"
